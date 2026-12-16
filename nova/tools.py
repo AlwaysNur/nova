@@ -1,4 +1,4 @@
-from skills import music, volume, time, github, weather, parcels
+from skills import music, volume, time, github, weather, parcels, wikipedia
 
 player = None
 
@@ -35,7 +35,42 @@ def stop_music():
 
 
 TOOLS = [
+
     {
+        "type": "function",
+        "function": {
+            "name": "wikipedia_search",
+            "description": "Search Wikipedia for information relevant to the user's question. Use this tool when you don't know an answer, are uncertain about factual details, or need to verify information. Search for specific topics, people, events, places, technologies, and historical facts. Use precise search queries to find the most relevant articles. Do not assume the first result is always the correct one.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "The topic to search for"
+                    }
+                },
+                "required": ["query"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "wikipedia_summary",
+            "description": "Retrieve a Wikipedia article's introductory summary. Use this to obtain detailed information from a specific article. ",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "description": "The exact Wikipedia article title"
+                    }
+                },
+                "required": ["title"]
+            }
+        }
+    },
+        {
         "type": "function",
         "function": {
             "name": "play_music",
@@ -146,6 +181,8 @@ TOOLS = [
 
 def execute_tool(name, arguments):
     available_tools = {
+        "wikipedia_search": wikipedia.wikipedia_search,
+        "wikipedia_summary": wikipedia.wikipedia_summary,
         "play_music": play_music,
         "stop_music": stop_music,
         "set_volume": volume.set_volume,

@@ -13,7 +13,7 @@ def github_notifications():
     try:
         response = requests.get(
             "https://api.github.com/notifications",
-            headers={"Authorization": f"Bearer {token}"},
+            headers={"Authorization": f"Bearer {token}", "User-Agent": "Nova/1.0.0 (personal assistant)"},
             params={"per_page": 50},
             timeout=10
         )
